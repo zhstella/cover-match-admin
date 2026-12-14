@@ -1,3 +1,4 @@
+import { MixForm } from "@/components/mix-form";
 import { getPromptStudioData } from "@/lib/admin-data";
 import { updatePromptMix } from "./actions";
 
@@ -46,16 +47,7 @@ export default async function PromptStudioPage() {
           {mixes.map((mix) => {
             const action = updatePromptMix.bind(null, mix.id);
             return (
-              <form action={action} className="panel settings-form" key={mix.id}>
-                <div><span className="mini-label">{chainNames.get(mix.prompt_chain_id)}</span><h3>Input balance</h3></div>
-                <div className="form-grid three">
-                  <label>System<input name="systemWeight" type="number" min="0" max="100" defaultValue={mix.system_weight} required /></label>
-                  <label>Context<input name="contextWeight" type="number" min="0" max="100" defaultValue={mix.context_weight} required /></label>
-                  <label>User<input name="userWeight" type="number" min="0" max="100" defaultValue={mix.user_weight} required /></label>
-                </div>
-                <label>Notes<textarea name="notes" rows={3} maxLength={600} defaultValue={mix.notes} /></label>
-                <div className="form-actions"><button className="button button-primary" type="submit">Update mix</button></div>
-              </form>
+              <MixForm key={mix.id} mix={mix} name={chainNames.get(mix.prompt_chain_id) ?? "Prompt chain"} action={action} />
             );
           })}
         </div>

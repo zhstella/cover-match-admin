@@ -24,8 +24,8 @@ export default async function ExamplesPage() {
         {item.output_url && <div className="example-image"><Image src={item.output_url} alt="" width={800} height={500} unoptimized /></div>}
         <div className="record-heading"><div><span className="mini-label">{item.is_featured ? "Featured" : "Reference"}</span><h2>{item.title}</h2></div></div>
         <p className="code-preview">{item.prompt}</p>{item.notes && <p>{item.notes}</p>}
-        <details className="edit-details"><summary>Edit example</summary><ExampleForm action={updateAction} item={item} submitLabel="Save example" /></details>
-        <form action={deleteAction} className="delete-form"><ConfirmSubmitButton label="Delete example" message={`Delete “${item.title}”?`} /></form>
+        <details className="edit-details"><summary>Edit example</summary><ExampleForm action={updateAction} item={item} submitLabel="Save example" />
+        <form action={deleteAction} className="delete-form"><ConfirmSubmitButton label="Delete example" message={`Delete “${item.title}”?`} /></form></details>
       </article>;
     })}</section>
   </>;

@@ -33,12 +33,12 @@ export function MediaForm({
         </label>
         <label>
           Creator direction
-          <input name="creatorPrompt" defaultValue={media?.creator_prompt ?? ""} maxLength={360} placeholder="Optional public prompt" />
+          <textarea name="creatorPrompt" defaultValue={media?.creator_prompt ?? ""} maxLength={360} rows={3} placeholder="Optional public prompt" />
         </label>
       </div>
       <label>
         Full generation prompt
-        <textarea name="prompt" defaultValue={media?.prompt} maxLength={1200} rows={4} required />
+        <textarea name="prompt" defaultValue={media?.prompt} maxLength={1200} rows={6} required />
       </label>
       <div className="form-actions">
         <button className="button button-primary" type="submit">{submitLabel}</button>

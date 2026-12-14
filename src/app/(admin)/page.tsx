@@ -1,10 +1,11 @@
+import { GenerateLink } from "@/components/generate-link";
 import Link from "next/link";
 import Image from "next/image";
 
 import { getDashboardData } from "@/lib/admin-data";
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(value));
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" }).format(new Date(value));
 }
 
 export default async function DashboardPage() {
@@ -15,7 +16,7 @@ export default async function DashboardPage() {
     <>
       <section className="page-heading">
         <div><p className="eyebrow">Community pulse</p><h1>Overview</h1><p>One clear view of readership, creation, and response.</p></div>
-        <Link className="button button-primary" href="/media#new">Add media</Link>
+        <GenerateLink />
       </section>
       <section className="stat-grid" aria-label="Community statistics">
         <article className="stat-card blue"><span>Profiles</span><strong>{stats.profiles}</strong><p>registered readers</p></article>
@@ -28,11 +29,11 @@ export default async function DashboardPage() {
           <div className="panel-heading"><div><p className="eyebrow">Latest additions</p><h2>Recent covers</h2></div><Link href="/media">Manage all</Link></div>
           <div className="recent-list">
             {recent.length ? recent.map((item) => (
-              <div className="recent-row" key={item.id}>
+              <Link href={`/media#cover-${item.id}`} className="recent-row" key={item.id}>
                 <Image alt="" src={item.image_url} width={50} height={58} unoptimized />
                 <div><strong>{item.book_title}</strong><span>{item.model}</span></div>
                 <div className="row-metrics"><span>★ {item.ratings.length}</span><span>◌ {item.comments.length}</span><time>{formatDate(item.created_at)}</time></div>
-              </div>
+              </Link>
             )) : <div className="empty-inline">No media has been created yet.</div>}
           </div>
         </article>

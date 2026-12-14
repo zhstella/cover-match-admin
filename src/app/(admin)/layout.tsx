@@ -14,10 +14,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <div><strong>Cover Match</strong><span>Admin studio</span></div>
         </div>
         <AdminNav />
-        <div className="sidebar-foot">
-          <p>Week 7 control room</p>
-          <span>Every route and mutation rechecks superadmin access.</span>
-        </div>
       </aside>
       <div className="admin-main">
         <header className="topbar">

@@ -26,8 +26,8 @@ export default async function TermsPage() {
           return <article className="panel record-card" key={item.id}>
             <div className="record-heading"><div><span className="mini-label">{item.category}</span><h2>{item.term}</h2></div><span className={item.is_active ? "status-badge success" : "status-badge"}>{item.is_active ? "Active" : "Inactive"}</span></div>
             <p>{item.definition}</p>
-            <details className="edit-details"><summary>Edit term</summary><TermForm action={updateAction} item={item} submitLabel="Save term" /></details>
-            <form action={deleteAction} className="delete-form"><ConfirmSubmitButton label="Delete term" message={`Delete “${item.term}”?`} /></form>
+            <details className="edit-details"><summary>Edit term</summary><TermForm action={updateAction} item={item} submitLabel="Save term" />
+            <form action={deleteAction} className="delete-form"><ConfirmSubmitButton label="Delete term" message={`Delete “${item.term}”?`} /></form></details>
           </article>;
         })}
       </section>
