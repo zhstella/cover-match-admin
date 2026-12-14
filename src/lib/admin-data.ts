@@ -1,5 +1,6 @@
 import "server-only";
 
+import { requireSuperadmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type Book = {
@@ -24,6 +25,7 @@ export type MediaRecord = {
 };
 
 export async function getDashboardData() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [profiles, generations, ratings, comments, recent] = await Promise.all([
     supabase.from("profiles").select("id", { count: "exact", head: true }),
@@ -68,6 +70,7 @@ export async function getDashboardData() {
 }
 
 export async function getProfiles() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [{ data: profiles, error }, { data: authData, error: authError }] =
     await Promise.all([
@@ -88,12 +91,13 @@ export async function getProfiles() {
 
   return (profiles ?? []).map((profile) => ({
     ...profile,
-    email: usersById.get(profile.id)?.email ?? "Email unavailable",
+    email: usersById.get(profile.id)?.email ?? null,
     lastSignInAt: usersById.get(profile.id)?.last_sign_in_at ?? null,
   }));
 }
 
 export async function getMediaData() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [media, books] = await Promise.all([
     supabase
@@ -119,6 +123,7 @@ export async function getMediaData() {
 }
 
 export async function getRatings() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [{ data: ratings, error }, { data: profiles }] = await Promise.all([
     supabase
@@ -146,6 +151,7 @@ export async function getRatings() {
 }
 
 export async function getPromptStudioData() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [chains, steps, mixes] = await Promise.all([
     supabase.from("prompt_chains").select("*").order("created_at", { ascending: false }),
@@ -164,6 +170,7 @@ export async function getPromptStudioData() {
 }
 
 export async function getTerms() {
+  await requireSuperadmin();
   const { data, error } = await createAdminClient()
     .from("terms")
     .select("*")
@@ -173,6 +180,7 @@ export async function getTerms() {
 }
 
 export async function getObservabilityData() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [requests, responses, authData] = await Promise.all([
     supabase.from("generation_requests").select("*").order("created_at", { ascending: false }).limit(250),
@@ -193,6 +201,7 @@ export async function getObservabilityData() {
 }
 
 export async function getExamples() {
+  await requireSuperadmin();
   const { data, error } = await createAdminClient()
     .from("ai_generation_examples")
     .select("*")
@@ -202,6 +211,7 @@ export async function getExamples() {
 }
 
 export async function getModelCatalog() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [providers, models] = await Promise.all([
     supabase.from("llm_providers").select("*").order("name", { ascending: true }),
@@ -213,6 +223,7 @@ export async function getModelCatalog() {
 }
 
 export async function getAccessRules() {
+  await requireSuperadmin();
   const supabase = createAdminClient();
   const [domains, emails] = await Promise.all([
     supabase.from("allowed_signup_domains").select("*").order("domain", { ascending: true }),
@@ -224,6 +235,7 @@ export async function getAccessRules() {
 }
 
 export async function getAdminImages() {
+  await requireSuperadmin();
   const { data, error } = await createAdminClient()
     .from("admin_images")
     .select("*")

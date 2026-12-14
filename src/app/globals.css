@@ -269,3 +269,26 @@ td { padding: 1rem 1.15rem; border-top: 1px solid var(--border); color: #53606b;
 .edit-details > .delete-form { margin: 0; padding: .75rem 1rem; border-top: 1px solid var(--border); }
 .edit-details > .delete-form button { padding: .48rem .7rem; font-size: .76rem; }
 .record-grid, .image-library { align-items: start; }
+
+.reader-link { white-space: nowrap; font-size: .83rem; }
+.profiles-table .reader-cell { overflow-wrap: anywhere; }
+.role-select { cursor: pointer; border: 1px solid #d7e1df; min-height: 34px; font-size: .76rem; }
+.role-select:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+.role-message:not(:empty) { display: block; margin-top: .4rem; color: var(--sage-dark); max-width: 14rem; }
+.role-dialog { width: min(440px, 92vw); padding: 1.65rem; color: var(--ink); border: 0; border-radius: 20px; box-shadow: var(--shadow); }
+.role-dialog::backdrop { background: rgb(25 40 48 / 42%); }
+.role-dialog h2 { margin-bottom: .75rem; font-size: 1.75rem; }
+.role-dialog p:not(.eyebrow) { font-size: .92rem; line-height: 1.6; overflow-wrap: anywhere; }
+.role-dialog > div { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.role-dialog button:disabled { cursor: wait; opacity: .6; }
+@media (max-width: 760px) {
+  .profiles-table, .profiles-table tbody { display: block; min-width: 0; }
+  .profiles-table thead { display: none; }
+  .profiles-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 1rem; gap: .55rem; align-items: center; }
+  .profiles-table tr + tr { border-top: 1px solid var(--border); }
+  .profiles-table td { border: 0; padding: 0; text-align: left; }
+  .profiles-table .avatar { display: none; }
+  .profiles-table td[data-label] { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: .72rem; }
+  .profiles-table td[data-label]::before { content: attr(data-label); color: var(--muted); }
+  .role-message:not(:empty) { max-width: 7rem; }
+}

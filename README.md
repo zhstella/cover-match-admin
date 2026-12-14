@@ -14,7 +14,11 @@ Run `supabase/week6_admin.sql` once before signing in. For Week 7, also run
 
 ## Week 7 coverage
 
-- Read users and profiles.
+- View profiles and change other accounts between Reader and Superadmin.
+  Run `supabase/profile_roles.sql` after the shared Prompt Chain Studio migration
+  (which protects the flag against direct reader updates). The service-only
+  function locks both profiles and checks the acting admin and expected role.
+  Superadmin access applies to both apps.
 - Read prompt chains and their ordered steps; update prompt-chain mix weights.
 - CRUD terms, AI generation examples, LLM providers, LLM models, allowed signup
   domains, and whitelisted email addresses.
